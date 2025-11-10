@@ -1,0 +1,246 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Luna Mystica · Lecturas de Tarot</title>
+  <meta name="description" content="Lecturas de Tarot con energía y claridad. Agenda tu lectura corta o extensa. Pagos por Mercado Pago (Argentina) y PayPal (resto del mundo)." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0e0a0b;
+      --card:#171216;
+      --soft:#20171e;
+      --rose:#f8d0dc;
+      --rose-2:#ffd8e6;
+      --gold:#f6c86b;
+      --gold-2:#ffdf9b;
+      --text:#f7f3f5;
+      --muted:#b9aeb3;
+      --accent-shadow: 0 10px 30px rgba(246,200,107,.25);
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;background:radial-gradient(1200px 800px at 80% -10%, rgba(255,216,233,.15), transparent 60%), var(--bg); color:var(--text); font-family:Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Apple Color Emoji","Segoe UI Emoji";}
+    a{color:inherit;text-decoration:none}
+    .wrap{max-width:980px;margin:0 auto;padding:28px}
+    .nav{display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{
+      width:40px;height:40px;border-radius:50%;
+      background: radial-gradient(circle at 30% 30%, var(--gold-2), var(--gold));
+      box-shadow: var(--accent-shadow), inset 0 0 18px rgba(255,255,255,.35);
+      position:relative;
+    }
+    .logo:after{
+      content:""; position:absolute; inset:6px 8px auto auto; width:10px;height:10px;border-radius:50%;
+      background: rgba(0,0,0,.15); filter: blur(2px);
+    }
+    .brand h1{font:700 22px/1.1 "Playfair Display", serif; letter-spacing:.5px; margin:0}
+    .tag{font:500 12px/1.2 Inter, sans-serif; color:var(--muted)}
+    .cta-row{display:flex;gap:10px;flex-wrap:wrap}
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center; gap:10px;
+      padding:12px 16px; border-radius:14px; border:1px solid rgba(255,255,255,.06);
+      background:linear-gradient(180deg, rgba(255,221,236,.25), rgba(255,221,236,.08));
+      color:var(--text); font-weight:600; letter-spacing:.2px;
+      transition:.2s transform, .2s filter, .2s box-shadow;
+      backdrop-filter: blur(6px);
+    }
+    .btn:hover{transform:translateY(-2px); box-shadow:0 10px 26px rgba(255,193,224,.12)}
+    .btn.gold{background:linear-gradient(180deg, var(--gold-2), var(--gold)); color:#2b1f24; box-shadow: var(--accent-shadow)}
+    .btn.ghost{background: transparent; border-color: rgba(255,255,255,.14); color: var(--rose-2)}
+    .hero{
+      display:grid; grid-template-columns:1.15fr .85fr; gap:26px; align-items:center; margin:34px 0 22px;
+    }
+    .card{
+      background: linear-gradient(180deg, rgba(255,231,243,.04), rgba(0,0,0,.0));
+      border:1px solid rgba(255,255,255,.08);
+      border-radius:22px; padding:22px;
+      box-shadow: 0 8px 24px rgba(0,0,0,.25);
+    }
+    .headline{font:700 40px/1.08 "Playfair Display", serif; margin:6px 0 10px; letter-spacing:.4px}
+    .sub{color:#dbc9cf; font-size:16px; margin:0 0 18px}
+    .orb{
+      min-height:320px; border-radius:22px; position:relative; overflow:hidden;
+      background: radial-gradient(220px 220px at 70% 20%, rgba(255,196,234,.45), transparent 60%),
+                  radial-gradient(380px 380px at 10% 110%, rgba(246,200,107,.25), transparent 60%),
+                  linear-gradient(140deg, #151016, #1a1318);
+      border:1px solid rgba(255,255,255,.08);
+    }
+    .orb:after{
+      content:""; position:absolute; inset:auto 0 0 0; height:120px;
+      background: linear-gradient(180deg, transparent, rgba(0,0,0,.6));
+    }
+    .section{margin:36px 0}
+    .section h2{font:700 26px/1.2 "Playfair Display", serif; margin:0 0 12px}
+    .grid{display:grid; grid-template-columns:repeat(2, 1fr); gap:16px}
+    .price{
+      display:flex; gap:14px; align-items:flex-start;
+      padding:18px; border-radius:18px; background:var(--card); border:1px solid rgba(255,255,255,.08);
+    }
+    .price .dot{width:12px; height:12px; margin-top:4px; border-radius:50%;
+      background: radial-gradient(circle at 40% 40%, var(--rose-2), var(--rose));
+      box-shadow: 0 0 0 3px rgba(255,216,230,.12);
+    }
+    .price h3{margin:0 0 6px; font:700 18px/1 "Playfair Display", serif}
+    .price p{margin:0; color:#cfbec5; font-size:14px}
+    .pill{display:inline-block; padding:4px 10px; border-radius:999px; font-size:12px; font-weight:600; letter-spacing:.2px; background:rgba(246,200,107,.18); color:var(--gold-2); border:1px solid rgba(246,200,107,.35)}
+    .pay{display:grid; grid-template-columns: repeat(2,1fr); gap:12px; margin-top:10px}
+    .pay .mini{padding:12px 14px; border-radius:14px; background:var(--soft); border:1px solid rgba(255,255,255,.08)}
+    .pay code{background:rgba(255,255,255,.08); padding:3px 6px; border-radius:8px}
+    .copy{
+      margin-left:8px; font-size:12px; padding:4px 8px; border-radius:8px; border:1px solid rgba(255,255,255,.14);
+      background:rgba(255,255,255,.04); cursor:pointer; color:#f5e7ec
+    }
+    .faq details{background:var(--card); border:1px solid rgba(255,255,255,.08); border-radius:14px; padding:14px 16px}
+    .faq details+details{margin-top:8px}
+    .faq summary{cursor:pointer; font-weight:700; font-family:"Playfair Display", serif}
+    .footer{margin:28px 0 8px; display:flex; gap:10px; flex-wrap:wrap; align-items:center; justify-content:space-between; color:var(--muted); font-size:13px}
+    .social a{display:inline-flex; align-items:center; gap:8px; padding:8px 12px; border-radius:12px; border:1px solid rgba(255,255,255,.1); background:rgba(255,255,255,.03)}
+    .sep{width:100%; height:1px; background:linear-gradient(90deg, transparent, rgba(255,255,255,.15), transparent); margin:22px 0}
+    @media (max-width: 880px){
+      .hero{grid-template-columns:1fr; gap:14px}
+      .grid{grid-template-columns:1fr}
+      .pay{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="nav">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <div>
+          <h1>Luna Mystica Tarot</h1>
+          <div class="tag">Lecturas de Tarot con energía y claridad ✨</div>
+        </div>
+      </div>
+      <div class="cta-row">
+        <a class="btn ghost" href="https://www.instagram.com/luna.mystica11" target="_blank" rel="noopener">Instagram</a>
+        <a class="btn gold" href="https://wa.me/5492996378640?text=Hola%20Luna%20Mystica%2C%20quiero%20agendar%20una%20lectura%20(%20corta%20o%20extensa%20)%20" target="_blank" rel="noopener">Agendar por WhatsApp</a>
+      </div>
+    </nav>
+
+    <section class="hero">
+      <div class="card">
+        <div class="pill">Agenda tu lectura</div>
+        <h2 class="headline">Abrí tu camino con una lectura clara, amorosa y certera.</h2>
+        <p class="sub">Elegí lectura corta para una pregunta puntual, o lectura extensa para profundizar: causas, bloqueos y proyección a futuro.</p>
+        <div class="cta-row">
+          <a class="btn gold" href="#lecturas">Ver opciones</a>
+          <a class="btn" href="#como-funciona">Cómo funciona</a>
+        </div>
+      </div>
+      <div class="orb card" aria-hidden="true"></div>
+    </section>
+
+    <section id="lecturas" class="section">
+      <h2>Lecturas y valores</h2>
+      <div class="grid">
+        <div class="price">
+          <div class="dot"></div>
+          <div>
+            <h3>Lectura corta</h3>
+            <p>1 pregunta puntual · 3–4 cartas · audio/resumen por chat.</p>
+            <div class="pay">
+              <div class="mini">
+                <div class="pill">Argentina · Mercado Pago</div>
+                <p style="margin:8px 0 0"><strong>$3.500</strong> · alias <code id="alias">mica.831</code>
+                <button class="copy" onclick="copyText('alias')">Copiar</button></p>
+              </div>
+              <div class="mini">
+                <div class="pill">Otros países · PayPal</div>
+                <p style="margin:8px 0 0"><strong>USD 4</strong> · <a href="https://www.paypal.me/MSolari11" target="_blank" rel="noopener">paypal.me/MSolari11</a></p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="price">
+          <div class="dot"></div>
+          <div>
+            <h3>Lectura extensa</h3>
+            <p>1 tema en profundidad · más cartas · causas, bloqueos y proyección.</p>
+            <div class="pay">
+              <div class="mini">
+                <div class="pill">Argentina · Mercado Pago</div>
+                <p style="margin:8px 0 0"><strong>$4.500</strong> · alias <code id="alias2">mica.831</code>
+                <button class="copy" onclick="copyText('alias2')">Copiar</button></p>
+              </div>
+              <div class="mini">
+                <div class="pill">Otros países · PayPal</div>
+                <p style="margin:8px 0 0"><strong>USD 7</strong> · <a href="https://www.paypal.me/MSolari11" target="_blank" rel="noopener">paypal.me/MSolari11</a></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:14px">
+        <p style="margin:0;color:#cfbec5;font-size:14px">🌎 También recibo <strong>Western Union</strong> bajo coordinación por chat. Escribime por WhatsApp o Instagram para los datos.</p>
+      </div>
+    </section>
+
+    <section id="como-funciona" class="section">
+      <h2>Cómo funciona</h2>
+      <div class="grid">
+        <div class="card">
+          <ol>
+            <li><strong>Elegí tu lectura</strong> (corta o extensa) y escribime por WhatsApp o Instagram.</li>
+            <li><strong>Pagá</strong> por Mercado Pago (ARG) o PayPal (resto del mundo).</li>
+            <li><strong>Enviá tu pregunta</strong> específica + nombres completos (si aplica).</li>
+            <li><strong>Recibí tu lectura</strong> por audio/texto con el mensaje de las cartas y guía práctica.</li>
+          </ol>
+        </div>
+        <div class="card">
+          <p style="margin:0">💝 <strong>Primera lectura gratis:</strong> 1 pregunta breve para orientarte. Luego, podés optar por la versión corta o extensa.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="section faq">
+      <h2>Preguntas frecuentes</h2>
+      <details>
+        <summary>¿Qué diferencia hay entre lectura corta y extensa?</summary>
+        <p>La corta responde una sola pregunta puntual con 3–4 cartas. La extensa aborda el mismo tema pero con más cartas y detalle: causas, desarrollo, bloqueos y proyección.</p>
+      </details>
+      <details>
+        <summary>¿Cuánto tardás en entregar?</summary>
+        <p>Trabajo en orden de llegada. Aviso siempre por chat cuando comienzo tu lectura y cuando está lista.</p>
+      </details>
+      <details>
+        <summary>¿Cómo redacto mi pregunta?</summary>
+        <p>Usá un enfoque claro y específico (p. ej., “¿Qué intención real tiene X conmigo a corto plazo?”).</p>
+      </details>
+      <details>
+        <summary>¿Leés por audio o por escrito?</summary>
+        <p>Ambas opciones. Si preferís audio, te envío notas de voz; si preferís texto, te entrego un resumen claro.</p>
+      </details>
+    </section>
+
+    <div class="sep"></div>
+
+    <footer class="footer">
+      <div>© 2025 Luna Mystica · Todos los derechos reservados</div>
+      <div class="social">
+        <a href="https://wa.me/5492996378640?text=Hola%20Luna%20Mystica%2C%20quiero%20agendar%20una%20lectura%20(%20corta%20o%20extensa%20)%20" target="_blank" rel="noopener">WhatsApp</a>
+        <a href="https://www.instagram.com/luna.mystica11" target="_blank" rel="noopener">@luna.mystica11</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    function copyText(id){
+      const el = document.getElementById(id);
+      if(!el) return;
+      const text = el.textContent.trim();
+      navigator.clipboard.writeText(text).then(()=>{
+        const btn = event.target.closest('.copy');
+        if(btn){ btn.textContent='¡Copiado!'; setTimeout(()=>btn.textContent='Copiar', 1400); }
+      });
+    }
+  </script>
+</body>
+</html>
